@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
+<html lang="pt-BR"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Aventura na Caverna</title>
@@ -37,28 +36,29 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <div id="wrap">
   <div id="box">
-    <canvas id="c"></canvas>
+    <canvas id="c" width="800" height="450"></canvas>
     <button id="som" title="Som (M)">🔊</button><button id="pausa" title="Pausa (P)">⏸</button>
     <div id="ctl">
       <div><button data-k="r" title="Correr mais rápido">🏃<small>CORRER</small></button><button data-k="j">⬆</button></div>
-      <div><button data-k="l">◀</button><button data-k="d">▶</button></div>
+      <div><button data-k="l">◀️</button><button data-k="d">▶️</button></div>
     </div>
     <div id="ptela"><h1>⏸ Pausado</h1><button id="bc">Continuar</button><button id="br">Recomeçar o jogo</button></div>
     <div id="tela">
       <svg id="trofeu" viewBox="0 0 120 140" style="display:none">
-        <defs><linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3a0"/><stop offset=".5" stop-color="#ffc93a"/><stop offset="1" stop-color="#b8780a"/></linearGradient></defs>
-        <path d="M30 25H12c0 22 10 34 24 38M90 25h18c0 22-10 34-24 38" fill="none" stroke="#e0a010" stroke-width="7" stroke-linecap="round"/>
-        <path d="M30 12h60v33c0 24-14 40-30 42-16-2-30-18-30-42z" fill="url(#ouro)"/>
-        <rect x="53" y="85" width="14" height="24" fill="url(#ouro)"/><path d="M35 124h50l-6-17H41z" fill="url(#ouro)"/>
-        <rect x="28" y="122" width="64" height="13" rx="3" fill="#8a5a08"/>
-        <polygon points="60,26 65,38 78,39 68,47 72,60 60,53 48,60 52,47 42,39 55,38" fill="#fff6c0"/>
-        <path d="M40 20c-2 20 2 34 12 44" stroke="#fff" stroke-opacity=".55" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <defs><linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3a0"></stop><stop offset=".5" stop-color="#ffc93a"></stop><stop offset="1" stop-color="#b8780a"></stop></linearGradient></defs>
+        <path d="M30 25H12c0 22 10 34 24 38M90 25h18c0 22-10 34-24 38" fill="none" stroke="#e0a010" stroke-width="7" stroke-linecap="round"></path>
+        <path d="M30 12h60v33c0 24-14 40-30 42-16-2-30-18-30-42z" fill="url(#ouro)"></path>
+        <rect x="53" y="85" width="14" height="24" fill="url(#ouro)"></rect><path d="M35 124h50l-6-17H41z" fill="url(#ouro)"></path>
+        <rect x="28" y="122" width="64" height="13" rx="3" fill="#8a5a08"></rect>
+        <polygon points="60,26 65,38 78,39 68,47 72,60 60,53 48,60 52,47 42,39 55,38" fill="#fff6c0"></polygon>
+        <path d="M40 20c-2 20 2 34 12 44" stroke="#fff" stroke-opacity=".55" stroke-width="4" fill="none" stroke-linecap="round"></path>
       </svg>
       <h1 id="ti">Aventura na Caverna</h1>
       <p id="tx">Ajude o homem das cavernas a coletar minérios, escapar da lava, dos espinhos e das pedras que caem, e abrir a porta de cada uma das 16 cavernas! Passe por todas e ganhe um troféu! Pise nos bichos para vencê-los. Se algo te machucar você fica fraco; pegue um diamante para ficar forte de novo.</p>
       <button id="bt">Jogar</button>
       <button id="brev">💎 Reviver</button>
-      <small>← → ou A D: andar • Shift: correr • Espaço / ↑ / W: pular • P: pausa • M: som</small>
+      <small>← → ou A D: andar • Shift: correr • Espaço / ↑ / W: pular • P: pausa • M: som<br>🎮 Controle: analógico ou setas andam • A pula • X ou RT corre • Menu pausa • Exibir: som</small>
+      <div id="gpst" style="margin-top:.6em;color:#9af0ff;font-size:.9em"></div>
     </div>
   </div>
 </div>
@@ -175,12 +175,12 @@ document.querySelectorAll('#ctl button').forEach(b=>{const k=b.dataset.k;
   b.onpointerdown=e=>{e.preventDefault();TC[k]=1;b.classList.add('on')};
   ['pointerup','pointercancel','pointerleave'].forEach(ev=>b['on'+ev]=()=>{TC[k]=0;b.classList.remove('on')})});
 document.addEventListener('contextmenu',e=>e.preventDefault());
-const esq=()=>K.ArrowLeft||K.KeyA||TC.l,dirk=()=>K.ArrowRight||K.KeyD||TC.d,pulo=()=>K.Space||K.ArrowUp||K.KeyW||TC.j,corre=()=>K.ShiftLeft||K.ShiftRight||TC.r;
+const esq=()=>K.ArrowLeft||K.KeyA||TC.l||GP.l,dirk=()=>K.ArrowRight||K.KeyD||TC.d||GP.d,pulo=()=>K.Space||K.ArrowUp||K.KeyW||TC.j||GP.j,corre=()=>K.ShiftLeft||K.ShiftRight||TC.r||GP.r;
 
 // ================== TELAS ==================
 const tela=document.getElementById('tela'),bt=document.getElementById('bt');
 const ptela=document.getElementById('ptela');                       // pausa: P, Esc ou botão ⏸
-function pausar(v){if(v===undefined)v=!pausado;if(v&&est!='jogo')return;pausado=v;ptela.style.display=v?'flex':'none';document.getElementById('pausa').textContent=v?'▶':'⏸'}
+function pausar(v){if(v===undefined)v=!pausado;if(v&&est!='jogo')return;pausado=v;ptela.style.display=v?'flex':'none';document.getElementById('pausa').textContent=v?'▶️':'⏸'}
 document.getElementById('pausa').onclick=()=>pausar();document.getElementById('bc').onclick=()=>pausar(false);
 document.getElementById('br').onclick=()=>{pausar(false);bt.click()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pausar(true)});
@@ -204,6 +204,30 @@ function crescer(){const p=P;p.y-=8;p.h=40;                               // vol
 function passar(){est='troca';sfx.porta();pts+=50+vidas*25;vidas=Math.min(3,vidas+1);
   setTimeout(()=>{if(niv+1>=NIV.length){est='fim';sfx.vence();mostrar('Campeão da Caverna!','Você venceu as '+NIV.length+' cavernas e escapou com '+pts+' pontos. Aqui está o seu troféu!','Jogar de novo',true)}
     else{ptsIni=pts;carregar(niv+1);est='jogo'}},900)}
+
+// ================== CONTROLE DE VIDEOGAME (Xbox, USB ou Bluetooth) ==================
+const GP={},GA={};let gpOk=true;                                     // GP: botões agora; GA: quadro anterior
+function gpAviso(t){const el=document.getElementById('gpst');if(el.textContent!=t)el.textContent=t}   // status na tela inicial
+function lerControle(){
+  if(!gpOk)return;
+  if(!navigator.getGamepads){gpOk=false;gpAviso('⚠ Este navegador não aceita controle. Use Chrome ou Edge.');return}
+  let lista;try{lista=navigator.getGamepads()}catch(e){gpOk=false;
+    gpAviso('⚠ Controle bloqueado aqui. Abra o jogo direto pelo link do site.');msg='Controle bloqueado aqui: abra o jogo pelo link do site';msgT=300;return}
+  Object.assign(GA,GP);const pads=[...lista].filter(x=>x);
+  if(!pads.length){for(const k in GP)GP[k]=0;gpAviso('🎮 Para usar o controle, aperte o botão A com o jogo aberto.');return}
+  gpAviso('🎮 Controle conectado ('+pads.length+'): '+pads[0].id.slice(0,45));
+  const b=i=>pads.some(c=>c.buttons[i]&&c.buttons[i].pressed)?1:0,      // junta todos os controles ligados
+        eixo=pads.map(c=>c.axes[0]||0).find(v=>Math.abs(v)>.4)||0;
+  GP.l=b(14)||eixo<-.4?1:0;GP.d=b(15)||eixo>.4?1:0;                   // andar: setas ou analógico
+  GP.j=b(0)||b(12);GP.r=b(2)||b(5)||b(7);                             // A ou ↑ pula; X, RB ou RT corre
+  GP.p=b(9);GP.m=b(8);                                                // Menu pausa; Exibir liga/desliga som
+  const novo=k=>GP[k]&&!GA[k],menu=tela.style.display!='none';
+  if(novo('m'))document.getElementById('som').click();
+  if(novo('p')){if(menu)bt.click();else pausar()}
+  if(novo('j')){if(menu)bt.click();else if(pausado)pausar(false)}     // A também aperta Jogar/Continuar
+}
+addEventListener('gamepadconnected',()=>{msg='🎮 Controle conectado!';msgT=120});
+addEventListener('pointerdown',()=>{if(AC)AC.resume()});             // um toque libera o som
 
 // ================== ATUALIZAÇÃO (a cada quadro) ==================
 function atualizar(){
@@ -355,7 +379,7 @@ function desenhar(){
   g.drawImage(luz,0,0);
   // ===== painel (HUD) =====
   g.fillStyle='rgba(0,0,0,.45)';g.fillRect(0,0,VW,34);
-  txt('♥'.repeat(Math.max(0,vidas)),10,26,24,'left','#ff4d5a');
+  txt('♥️'.repeat(Math.max(0,vidas)),10,26,24,'left','#ff4d5a');
   txt(P.pw>1?'💪 FORTE':'⚠ FRACO',100,24,15,'left',P.pw>1?'#9be37a':'#ffb347');
   txt('Fase '+(niv+1)+' – '+NIV[niv].n,VW/2,24,18,'center','#ffe9b0');
   txt('⛏ '+minerios+'/'+need,VW-150,24,18,'right','#9af0ff');txt('💎 '+diam+'/'+META,205,24,16,'left','#6ee7ff');txt('★ '+pts,VW-12,24,18,'right','#ffd23f');
@@ -366,11 +390,12 @@ function desenhar(){
 
 // ================== LOOP PRINCIPAL ==================
 let ult=0,acc=0;
-function loop(t){acc+=Math.min(t-ult,100);ult=t;while(acc>=16.67){if(!pausado)atualizar();acc-=16.67}desenhar();requestAnimationFrame(loop)}
+function loop(t){lerControle();acc+=Math.min(t-ult,100);ult=t;while(acc>=16.67){if(!pausado)atualizar();acc-=16.67}desenhar();requestAnimationFrame(loop)}
 function ajustar(){const s=Math.min(innerWidth/VW,innerHeight/VH);
   const b=document.getElementById('box');b.style.width=Math.floor(VW*s)+'px';b.style.fontSize=Math.max(9,18*s)+'px'}
 addEventListener('resize',ajustar);ajustar();
 carregar(0);requestAnimationFrame(loop);   // mostra a caverna ao fundo da tela inicial
 </script>
-</body>
-</html>
+
+
+</body></html>
